@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       </div>`;
 
     const result = await resend.emails.send({
-      from: "noreply@myles-innovation.com",
+      from: process.env.CONTACT_FROM_EMAIL || "State of Innovation Website <website@award.state-of-innovation.com>",
       to: "office@myles-innovation.com",
       replyTo: body.email,
       subject,
