@@ -224,6 +224,7 @@ export default async function EpisodePage({
               <div className="flex flex-wrap gap-3 mt-2">
                 <a
                   href={episode.spotifyUrl}
+                  data-umami-event="spotify-click"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold rounded-xl self-start transition-all hover:scale-[1.03] hover:brightness-110 shadow-lg"

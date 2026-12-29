@@ -60,6 +60,7 @@ export default function BookingForm() {
       });
       const json = await res.json();
       if (!json.ok) throw new Error("send failed");
+      (window as { umami?: { track: (name: string, data?: object) => void } }).umami?.track("booking-form-sent", { type: activeTab });
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => setSubmitted(true), 400);
     } catch {
