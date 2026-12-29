@@ -17,15 +17,15 @@
     "listenBtn": "Listen to Podcast",
     "bookBtn": "Book Martin",
     "trusted": "Trusted by Liebherr, Eaton, Teleflex, Mitsubishi & more",
-    "founderRole": "Founder & CEO",
+    "roleLabel": "Head Consultant",
     "scrollLabel": "Scroll",
     "statsEpisodes": "Episodes",
     "statsYears": "Years of Experience",
     "statsClients": "Enterprise Clients",
     "statsCountries": "Countries",
-    "aboutEyebrow": "Founder & CEO, MYLES Innovation",
+    "aboutEyebrow": "Head Consultant, MYLES Innovation",
     "aboutTitle": "About Martin",
-    "aboutBody1": "Prior to founding MYLES Strategy & Innovation GmbH in January 2023, Martin spent almost 20 years as Managing Partner at EDIZON Innovation, building it into one of Europe's leading companies for Outcome-Driven Innovation. Over two decades, he has forged a deep working partnership with Tony Ulwick and the team at Strategyn (USA).",
+    "aboutBody1": "Martin has more than 20 years of experience in innovation consulting. He gained it at EDIZON Innovation, one of Europe's leading companies for Outcome-Driven Innovation, and at MYLES Strategy & Innovation GmbH. Today he works as Head Consultant at State of Innovation GmbH. Over two decades, he has forged a deep working partnership with Tony Ulwick and the team at Strategyn (USA).",
     "aboutBody2": "Martin has previously worked on numerous restructuring projects as a senior consultant at Roland Berger and has learned to translate validated customer needs into products, digital services, and business models that deliver a reliable return on investment.",
     "aboutBody3": "",
     "aboutLinkedIn": "Connect on LinkedIn",
@@ -60,7 +60,9 @@
     "episodesCount": "episodes",
     "listenOn": "Listen on Spotify",
     "noResults": "No episodes found for your search.",
-    "guest": "Guest"
+    "guest": "Guest",
+    "metaTitle": "The State of Innovation Podcast: All Episodes",
+    "metaDescription": "Podcast episodes with innovators from industry, MedTech and tech on Jobs-to-be-Done, Outcome-Driven Innovation, product management and AI. Hosted by Martin Pattera."
   },
   "episode": {
     "back": "All Episodes",
@@ -84,7 +86,7 @@
     "statTopics": "4",
     "statTopicsLabel": "Speaking topics",
     "speakerTitle": "About Martin as a Speaker",
-    "speakerBio1": "Prior to founding MYLES Strategy & Innovation GmbH in January 2023, Martin spent almost 20 years as Managing Partner at EDIZON Innovation, building it into one of Europe's leading companies for Outcome-Driven Innovation. Over two decades, he has forged a deep working partnership with Tony Ulwick and the team at Strategyn (USA).",
+    "speakerBio1": "Martin has more than 20 years of experience in innovation consulting. He gained it at EDIZON Innovation, one of Europe's leading companies for Outcome-Driven Innovation, and at MYLES Strategy & Innovation GmbH. Today he works as Head Consultant at State of Innovation GmbH. Over two decades, he has forged a deep working partnership with Tony Ulwick and the team at Strategyn (USA).",
     "speakerBio2": "Martin has previously worked on numerous restructuring projects as a senior consultant at Roland Berger and has learned to translate validated customer needs into products, digital services, and business models that deliver a reliable return on investment.",
     "clientsTitle": "Trusted by innovation leaders at",
     "topicsTitle": "Speaking Topics",
@@ -127,7 +129,8 @@
     "location": "Vienna, Austria",
     "contact": "+43 676 4081222 · office@state-of-innovation.com",
     "ctaTitle": "Book Martin for your next event",
-    "ctaBtn": "Book Now"
+    "ctaBtn": "Book Now",
+    "metaTitle": "Keynote Speaker Martin Pattera: Innovation & Jobs-to-be-Done"
   },
   "booking": {
     "heroEyebrow": "Get in Touch",
@@ -162,7 +165,8 @@
     "submitGuest": "Send Application",
     "sending": "Sending…",
     "successMsg": "Thanks! We'll be in touch soon.",
-    "required": "Required"
+    "required": "Required",
+    "metaTitle": "Book keynote speaker Martin Pattera or apply as a podcast guest"
   },
   "footer": {
     "tagline": "Innovation is not chance.",
@@ -171,5 +175,9 @@
     "followTitle": "Follow",
     "rights": "All rights reserved.",
     "company": "A brand of State of Innovation GmbH"
+  },
+  "imprint": {
+    "metaTitle": "Imprint & Privacy Policy",
+    "metaDescription": "Imprint and privacy policy of State of Innovation GmbH, Vienna."
   }
 }

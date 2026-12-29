@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { Vibrant } from "node-vibrant/node";
 
 export interface ColorPalette {
@@ -52,50 +53,57 @@ const fallback: ColorPalette = {
   heroText:    "white",
 };
 
+async function computePalette(imageUrl: string): Promise<ColorPalette> {
+  const palette = await Vibrant.from(imageUrl)
+    .maxColorCount(64)
+    .getPalette();
+
+  const vibrant     = palette.Vibrant;
+  const darkVibrant = palette.DarkVibrant;
+  const muted       = palette.Muted;
+  const darkMuted   = palette.DarkMuted;
+
+  // Pick accent: prefer Vibrant, fall back to Muted
+  const accentSwatch = vibrant ?? muted;
+  const bgSwatch     = darkMuted ?? darkVibrant;
+
+  if (!accentSwatch || !bgSwatch) return fallback;
+
+  const accentHex = accentSwatch.hex;
+  const bgHex     = bgSwatch.hex;
+
+  // Darken bgHex further for a deep hero bg
+  const heroBg  = darken(bgHex, 0.45);
+  const heroMid = darken(bgHex, 0.65);
+
+  // accentLight = very transparent version
+  const accentLight = lighten(accentHex, 0.15);
+
+  // Compute contrast for text colour decisions
+  const bgLum     = relativeLuminance(...bgSwatch.rgb as [number, number, number]);
+  const accentLum = relativeLuminance(...accentSwatch.rgb as [number, number, number]);
+  const whiteLum  = relativeLuminance(255, 255, 255);
+
+  const heroTextContrast    = contrastRatio(whiteLum, bgLum);
+  const onAccentContrast    = contrastRatio(whiteLum, accentLum);
+
+  return {
+    heroBg,
+    heroMid,
+    accent:      accentHex,
+    accentLight,
+    onAccent:    onAccentContrast >= 3 ? "white" : "dark",
+    heroText:    heroTextContrast >= 3 ? "white" : "dark",
+  };
+}
+
+// Decoding the artwork costs most of a second of CPU, so keep the result until the image URL changes.
+const cachedPalette = unstable_cache(computePalette, ["episode-palette-v1"], { revalidate: false });
+
 export async function extractPalette(imageUrl: string): Promise<ColorPalette> {
   try {
-    const palette = await Vibrant.from(imageUrl)
-      .maxColorCount(64)
-      .getPalette();
-
-    const vibrant     = palette.Vibrant;
-    const darkVibrant = palette.DarkVibrant;
-    const muted       = palette.Muted;
-    const darkMuted   = palette.DarkMuted;
-
-    // Pick accent: prefer Vibrant, fall back to Muted
-    const accentSwatch = vibrant ?? muted;
-    const bgSwatch     = darkMuted ?? darkVibrant;
-
-    if (!accentSwatch || !bgSwatch) return fallback;
-
-    const accentHex = accentSwatch.hex;
-    const bgHex     = bgSwatch.hex;
-
-    // Darken bgHex further for a deep hero bg
-    const heroBg  = darken(bgHex, 0.45);
-    const heroMid = darken(bgHex, 0.65);
-
-    // accentLight = very transparent version
-    const accentLight = lighten(accentHex, 0.15);
-
-    // Compute contrast for text colour decisions
-    const bgLum     = relativeLuminance(...bgSwatch.rgb as [number, number, number]);
-    const accentLum = relativeLuminance(...accentSwatch.rgb as [number, number, number]);
-    const whiteLum  = relativeLuminance(255, 255, 255);
-
-    const heroTextContrast    = contrastRatio(whiteLum, bgLum);
-    const onAccentContrast    = contrastRatio(whiteLum, accentLum);
-
-    return {
-      heroBg,
-      heroMid,
-      accent:      accentHex,
-      accentLight,
-      onAccent:    onAccentContrast >= 3 ? "white" : "dark",
-      heroText:    heroTextContrast >= 3 ? "white" : "dark",
-    };
+    return await cachedPalette(imageUrl);
   } catch {
-    return fallback;
+    return fallback; // failures are not cached
   }
 }

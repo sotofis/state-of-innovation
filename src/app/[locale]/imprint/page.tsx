@@ -1,11 +1,20 @@
 import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
 
-export async function generateMetadata() {
-  return { title: "Imprint & Privacy Policy — State of Innovation" };
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "imprint" });
+  return pageMetadata({ locale, path: "/imprint", title: t("metaTitle"), description: t("metaDescription") });
 }
 
-export default function ImprintPage() {
+export default async function ImprintPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
     <>
       {/* Hero */}
@@ -15,7 +24,7 @@ export default function ImprintPage() {
       >
         <div className="max-w-3xl mx-auto px-6">
           <Link
-            href="/"
+            href={`/${locale}`}
             className="inline-flex items-center gap-2 text-sm font-medium mb-8 transition-opacity hover:opacity-70"
             style={{ color: "rgba(255,255,255,0.5)" }}
           >

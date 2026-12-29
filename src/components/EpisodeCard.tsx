@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, Calendar, Mic, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import type { Episode } from "@/types/episode";
+import type { EpisodeSummary } from "@/types/episode";
 
 interface EpisodeCardProps {
-  episode: Episode;
+  episode: EpisodeSummary;
   locale: string;
   featured?: boolean;
   index?: number;

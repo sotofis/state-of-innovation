@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   Mic,
   ChevronRight,
@@ -11,6 +11,7 @@ import {
   Globe,
 } from "lucide-react";
 import { fetchEpisodes } from "@/lib/rss";
+import { pageMetadata } from "@/lib/seo";
 import EpisodeCard from "@/components/EpisodeCard";
 import AnimateIn, { StaggerIn, StaggerChild } from "@/components/AnimateIn";
 import CountUp from "@/components/CountUp";
@@ -23,13 +24,16 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-  return {
+  return pageMetadata({
+    locale,
+    path: "",
     title: "The State of Innovation — Martin Pattera",
+    absoluteTitle: true,
     description: t("heroSub"),
-  };
+  });
 }
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export default async function HomePage({
   params,
@@ -37,6 +41,7 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "home" });
   const allEpisodes = await fetchEpisodes().catch(() => []);
   const latestEpisodes = allEpisodes.slice(0, 3);

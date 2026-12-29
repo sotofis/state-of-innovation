@@ -188,7 +188,7 @@ export default function ParallaxHero({ locale }: ParallaxHeroProps) {
               }}
             >
               <Image
-                src="/martin.png"
+                src="/martin-pattera.jpg"
                 alt="Martin Pattera"
                 fill
                 priority
@@ -235,7 +235,7 @@ export default function ParallaxHero({ locale }: ParallaxHeroProps) {
                 className="text-xs"
                 style={{ color: "var(--text-faint)" }}
               >
-                {t("founderRole")}
+                {t("roleLabel")}
               </p>
             </motion.div>
           </div>

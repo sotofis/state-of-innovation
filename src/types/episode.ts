@@ -17,3 +17,9 @@ export interface Episode {
   audioUrl: string;
   guests: Guest[];
 }
+
+/** The fields an episode card shows. */
+export type EpisodeSummary = Pick<
+  Episode,
+  "guid" | "slug" | "title" | "image" | "pubDate" | "duration" | "episodeNumber" | "guests"
+>;

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, siteGraph } from "@/lib/seo";
 import "../globals.css";
 
 const inter = Inter({
@@ -16,6 +18,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | The State of Innovation",
     default: "The State of Innovation — Martin Pattera",
@@ -41,6 +44,8 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Without this next-intl reads the request headers and every page renders on each visit.
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
@@ -51,6 +56,7 @@ export default async function LocaleLayout({
           <main>{children}</main>
           <Footer />
         </NextIntlClientProvider>
+        <JsonLd data={siteGraph()} />
         <Analytics />
       </body>
     </html>

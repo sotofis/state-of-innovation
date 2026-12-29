@@ -17,15 +17,15 @@
     "listenBtn": "Zum Podcast",
     "bookBtn": "Martin buchen",
     "trusted": "Vertrauen von Liebherr, Eaton, Teleflex, Mitsubishi & mehr",
-    "founderRole": "Gründer & CEO",
+    "roleLabel": "Head Consultant",
     "scrollLabel": "Scrollen",
     "statsEpisodes": "Episoden",
     "statsYears": "Jahre Erfahrung",
     "statsClients": "Enterprise-Kunden",
     "statsCountries": "Länder",
-    "aboutEyebrow": "Gründer & CEO, MYLES Innovation",
+    "aboutEyebrow": "Head Consultant, MYLES Innovation",
     "aboutTitle": "Über Martin",
-    "aboutBody1": "Vor der Gründung der MYLES Strategy & Innovation GmbH im Januar 2023 war Martin fast 20 Jahre lang geschäftsführender Gesellschafter bei EDIZON Innovation und baute das Unternehmen zu einem der führenden Anbieter für Outcome-Driven Innovation in Europa auf. In zwei Jahrzehnten hat er eine enge Zusammenarbeit mit Tony Ulwick und dem Team von Strategyn (USA) aufgebaut.",
+    "aboutBody1": "Martin bringt mehr als 20 Jahre Erfahrung in der Innovationsberatung mit. Gesammelt hat er sie bei EDIZON Innovation, einem der führenden Anbieter für Outcome-Driven Innovation in Europa, und bei der MYLES Strategy & Innovation GmbH. Heute arbeitet er als Head Consultant bei der State of Innovation GmbH. In zwei Jahrzehnten hat er eine enge Zusammenarbeit mit Tony Ulwick und dem Team von Strategyn (USA) aufgebaut.",
     "aboutBody2": "Martin war zuvor als Senior Consultant bei Roland Berger an zahlreichen Restrukturierungsprojekten beteiligt und hat gelernt, validierte Kundenbedürfnisse in Produkte, digitale Services und Geschäftsmodelle zu übersetzen, die eine verlässliche Rendite liefern.",
     "aboutBody3": "",
     "aboutLinkedIn": "Auf LinkedIn verbinden",
@@ -60,7 +60,9 @@
     "episodesCount": "Episoden",
     "listenOn": "Auf Spotify hören",
     "noResults": "Keine Episoden für deine Suche gefunden.",
-    "guest": "Gast"
+    "guest": "Gast",
+    "metaTitle": "The State of Innovation Podcast: Alle Folgen",
+    "metaDescription": "Podcast-Folgen mit Innovatoren aus Industrie, MedTech und Tech über Jobs-to-be-Done, Outcome-Driven Innovation, Produktmanagement und KI. Moderiert von Martin Pattera."
   },
   "episode": {
     "back": "Alle Episoden",
@@ -84,7 +86,7 @@
     "statTopics": "4",
     "statTopicsLabel": "Vortragsthemen",
     "speakerTitle": "Martin als Speaker",
-    "speakerBio1": "Vor der Gründung der MYLES Strategy & Innovation GmbH im Januar 2023 war Martin fast 20 Jahre lang geschäftsführender Gesellschafter bei EDIZON Innovation und baute das Unternehmen zu einem der führenden Anbieter für Outcome-Driven Innovation in Europa auf. In zwei Jahrzehnten hat er eine enge Zusammenarbeit mit Tony Ulwick und dem Team von Strategyn (USA) aufgebaut.",
+    "speakerBio1": "Martin bringt mehr als 20 Jahre Erfahrung in der Innovationsberatung mit. Gesammelt hat er sie bei EDIZON Innovation, einem der führenden Anbieter für Outcome-Driven Innovation in Europa, und bei der MYLES Strategy & Innovation GmbH. Heute arbeitet er als Head Consultant bei der State of Innovation GmbH. In zwei Jahrzehnten hat er eine enge Zusammenarbeit mit Tony Ulwick und dem Team von Strategyn (USA) aufgebaut.",
     "speakerBio2": "Martin war zuvor als Senior Consultant bei Roland Berger an zahlreichen Restrukturierungsprojekten beteiligt und hat gelernt, validierte Kundenbedürfnisse in Produkte, digitale Services und Geschäftsmodelle zu übersetzen, die eine verlässliche Rendite liefern.",
     "clientsTitle": "Vertrauen von Innovationsverantwortlichen bei",
     "topicsTitle": "Vortragsthemen",
@@ -127,7 +129,8 @@
     "location": "Wien, Österreich",
     "contact": "+43 676 4081222 · office@state-of-innovation.com",
     "ctaTitle": "Martin für Ihr nächstes Event buchen",
-    "ctaBtn": "Jetzt buchen"
+    "ctaBtn": "Jetzt buchen",
+    "metaTitle": "Keynote Speaker Martin Pattera: Innovation & Jobs-to-be-Done"
   },
   "booking": {
     "heroEyebrow": "Kontakt",
@@ -162,7 +165,8 @@
     "submitGuest": "Bewerbung senden",
     "sending": "Wird gesendet…",
     "successMsg": "Danke! Wir melden uns bald.",
-    "required": "Pflichtfeld"
+    "required": "Pflichtfeld",
+    "metaTitle": "Keynote Speaker Martin Pattera buchen oder Podcast-Gast werden"
   },
   "footer": {
     "tagline": "Innovation ist kein Zufall.",
@@ -171,5 +175,9 @@
     "followTitle": "Folge Martin",
     "rights": "Alle Rechte vorbehalten.",
     "company": "Eine Marke der State of Innovation GmbH"
+  },
+  "imprint": {
+    "metaTitle": "Impressum & Datenschutz",
+    "metaDescription": "Impressum und Datenschutzerklärung der State of Innovation GmbH, Wien."
   }
 }

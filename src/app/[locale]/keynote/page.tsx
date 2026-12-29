@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import {
   Target,
   Users,
@@ -21,7 +22,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "keynote" });
-  return { title: t("heroTitle") };
+  return pageMetadata({ locale, path: "/keynote", title: t("metaTitle"), description: t("heroSub") });
 }
 
 export default async function KeynotePage({
@@ -30,6 +31,7 @@ export default async function KeynotePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "keynote" });
 
   const topics = [
@@ -173,7 +175,7 @@ export default async function KeynotePage({
                   style={{ borderColor: "rgba(38,77,90,0.1)" }}
                 >
                   <Image
-                    src="/martin.png"
+                    src="/martin-pattera.jpg"
                     alt="Martin Pattera"
                     fill
                     sizes="256px"

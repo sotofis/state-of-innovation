@@ -34,7 +34,7 @@ function buildEmbedUrl(slug: string): string {
 
 export async function fetchEpisodes(): Promise<Episode[]> {
   const res = await fetch(RSS_URL, {
-    next: { revalidate: 3600 }, // cache 1 hour
+    next: { revalidate: 21600 }, // cache 6 hours
   });
   if (!res.ok) throw new Error(`Failed to fetch RSS: ${res.status}`);
 

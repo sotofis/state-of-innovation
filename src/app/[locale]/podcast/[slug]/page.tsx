@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Linkedin, ArrowLeft, Clock, Calendar, ExternalLink } from "lucide-react";
 import { fetchEpisodes, fetchEpisodeBySlug } from "@/lib/rss";
 import { extractPalette } from "@/lib/colors";
 import AnimateIn from "@/components/AnimateIn";
 import ShareButton from "@/components/ShareButton";
+import JsonLd from "@/components/JsonLd";
+import { PODCAST_ID, SITE_URL, isoDuration, pageMetadata, plainText } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const episodes = await fetchEpisodes().catch(() => []);
@@ -18,16 +20,20 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const episode = await fetchEpisodeBySlug(slug);
   if (!episode) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/podcast/${slug}`,
     title: episode.title,
-    description: episode.description.replace(/<[^>]*>/g, "").slice(0, 160),
-  };
+    description: plainText(episode.description, 160),
+    image: episode.image || undefined,
+    type: "article",
+  });
 }
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 function formatDate(pubDate: string, locale: string): string {
   try {
@@ -54,12 +60,13 @@ export default async function EpisodePage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const episode = await fetchEpisodeBySlug(slug);
   if (!episode) notFound();
 
   const t = await getTranslations({ locale, namespace: "episode" });
 
-  // Extract colour palette from artwork (cached via fetch cache)
+  // Extract colour palette from artwork (cached per image)
   const palette = await extractPalette(episode.image);
 
   const cleanDescription = sanitizeHtml(episode.description);
@@ -71,8 +78,39 @@ export default async function EpisodePage({
     ? "rgba(255,255,255,0.55)"
     : "rgba(15,23,42,0.55)";
 
+  const url = `${SITE_URL}/${locale}/podcast/${slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "PodcastEpisode",
+        "@id": url,
+        url,
+        name: episode.title,
+        description: plainText(episode.description, 1000),
+        datePublished: new Date(episode.pubDate).toISOString(),
+        timeRequired: isoDuration(episode.duration),
+        episodeNumber: episode.episodeNumber || undefined,
+        image: episode.image || undefined,
+        associatedMedia: episode.audioUrl
+          ? { "@type": "MediaObject", contentUrl: episode.audioUrl }
+          : undefined,
+        actor: episode.guests.map((g) => ({ "@type": "Person", name: g.name, sameAs: g.linkedinUrl })),
+        partOfSeries: { "@id": PODCAST_ID },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Podcast", item: `${SITE_URL}/${locale}/podcast` },
+          { "@type": "ListItem", position: 2, name: episode.title, item: url },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       {/* ── Colour Hero ──────────────────────────────────── */}
       <section
         className="relative pt-28 pb-20 overflow-hidden"

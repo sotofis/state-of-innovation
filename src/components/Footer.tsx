@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Linkedin, ExternalLink, Mic } from "lucide-react";
 
 export default function Footer() {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
+  const locale = useLocale();
 
   return (
     <footer
@@ -65,9 +66,9 @@ export default function Footer() {
             </h4>
             <nav className="flex flex-col gap-3">
               {[
-                { href: "/en/podcast", label: nav("podcast") },
-                { href: "/en/keynote", label: nav("keynote") },
-                { href: "/en/booking", label: nav("booking") },
+                { href: `/${locale}/podcast`, label: nav("podcast") },
+                { href: `/${locale}/keynote`, label: nav("keynote") },
+                { href: `/${locale}/booking`, label: nav("booking") },
               ].map((l) => (
                 <Link
                   key={l.href}
@@ -175,7 +176,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-5 items-center">
             <Link
-              href="/en/imprint"
+              href={`/${locale}/imprint`}
               className="text-xs transition-colors"
               style={{ color: "rgba(255,255,255,0.25)" }}
               onMouseEnter={(e) =>

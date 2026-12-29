@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchEpisodes } from "@/lib/rss";
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export async function GET() {
   try {

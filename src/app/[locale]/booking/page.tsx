@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import BookingForm from "@/components/BookingForm";
 
 export async function generateMetadata({
@@ -8,7 +9,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "booking" });
-  return { title: t("heroTitle") };
+  return pageMetadata({ locale, path: "/booking", title: t("metaTitle"), description: t("heroSub") });
 }
 
 export default async function BookingPage({
@@ -17,6 +18,7 @@ export default async function BookingPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "booking" });
 
   return (
