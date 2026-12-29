@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/components/Navbar";
@@ -58,6 +59,13 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <JsonLd data={siteGraph()} />
         <Analytics />
+        {/* Self-hosted Umami, cookieless (see privacy policy on the imprint page) */}
+        <Script
+          src="https://stats.state-of-innovation.com/script.js"
+          data-website-id="45803a49-816d-5d12-be64-8c244aee18a9"
+          data-domains="state-of-innovation.com,www.state-of-innovation.com"
+          data-do-not-track="true"
+        />
       </body>
     </html>
   );
